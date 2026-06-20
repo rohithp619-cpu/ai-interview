@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function() {
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohith Ray — Product Manager</title>
+<meta name="description" content="Product Manager turning legacy enterprise products into AI-powered platforms that drive adoption, revenue, and trust.">
+
+<meta property="og:title" content="Rohith Ray — Product Manager">
+<meta property="og:description" content="Product Manager turning legacy enterprise products into AI-powered platforms that drive adoption, revenue, and trust.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rohithray.dev">
+<!-- Add og:image later: 1200x630 PNG matching dark theme -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rohith Ray — Product Manager">
+<meta name="twitter:description" content="Product Manager turning legacy enterprise products into AI-powered platforms that drive adoption, revenue, and trust.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #020a18;
+    --bg-grad: linear-gradient(170deg, #020a18 0%, #041028 40%, #06142e 70%, #020a18 100%);
+    --surface: rgba(8,24,56,0.85);
+    --border: rgba(0,170,255,0.12);
+    --border-glow: rgba(0,170,255,0.3);
+    --text: #d0e0f0;
+    --text-bright: #e8f0ff;
+    --text-dim: #6888aa;
+    --neon: #00aaff;
+    --cyan: #00e5ff;
+    --green: #00ff88;
+    --amber: #ffaa00;
+    --red: #ff4466;
+    --purple: #aa66ff;
+  }
+
+  html.light {
+    --bg: #f4f7fb;
+    --bg-grad: linear-gradient(170deg, #f4f7fb 0%, #eef3fa 40%, #e7f0fb 70%, #f4f7fb 100%);
+    --surface: rgba(255,255,255,0.85);
+    --border: rgba(0,100,170,0.14);
+    --border-glow: rgba(0,100,170,0.35);
+    --text: #2a3b4d;
+    --text-bright: #102030;
+    --text-dim: #6b7e90;
+    --neon: #0077c2;
+    --cyan: #0091a8;
+    --green: #00875a;
+    --amber: #b06d00;
+    --red: #c8304a;
+    --purple: #6c3fb5;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  a {
+    color: var(--neon);
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+  }
+  a:hover {
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(0,229,255,0.4);
+  }
+
+  /* ---------- Background layers ---------- */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.5;
+    z-index: -3;
+    pointer-events: none;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.18;
+    z-index: -2;
+    pointer-events: none;
+  }
+  html.light .orb { opacity: 0.12; }
+
+  .orb-1 {
+    width: 460px; height: 460px;
+    background: var(--neon);
+    top: -120px; left: -160px;
+    animation: orbit1 38s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 420px; height: 420px;
+    background: var(--purple);
+    top: 40%; right: -200px;
+    animation: orbit2 46s ease-in-out infinite;
+  }
+  .orb-3 {
+    width: 380px; height: 380px;
+    background: var(--green);
+    bottom: -180px; left: 30%;
+    animation: orbit3 52s ease-in-out infinite;
+  }
+
+  @keyframes orbit1 {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(60px, 80px); }
+  }
+  @keyframes orbit2 {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(-70px, 50px); }
+  }
+  @keyframes orbit3 {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(50px, -60px); }
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-bright);
+    letter-spacing: 0.01em;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .icon-btn:hover {
+    color: var(--neon);
+    border-color: var(--border-glow);
+    box-shadow: 0 0 12px rgba(0,170,255,0.15);
+  }
+  .icon-btn svg { width: 18px; height: 18px; }
+
+  html.light .icon-moon { display: none; }
+  html:not(.light) .icon-sun { display: none; }
+
+  /* ---------- Layout ---------- */
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 88px 0 56px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 800;
+    color: var(--text-bright);
+    line-height: 1.1;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-role {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--neon);
+    margin: 0 0 28px;
+  }
+
+  .hero-line {
+    font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+    font-weight: 500;
+    color: var(--text);
+    max-width: 640px;
+    margin: 0 0 36px;
+    line-height: 1.5;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--neon), var(--cyan));
+    color: #021018;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 0 24px rgba(0,170,255,0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  html.light .cta { color: #ffffff; }
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 32px rgba(0,170,255,0.4);
+  }
+
+  /* ---------- Sections ---------- */
+  .sections {
+    padding-bottom: 80px;
+  }
+
+  .section {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-bright);
+  }
+
+  .section-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-glow);
+    color: var(--neon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .section-title {
+    flex: 1;
+    font-weight: 700;
+    font-size: 1.08rem;
+  }
+
+  .section-toggle {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+
+  .section-body {
+    max-height: 1000px;
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.35s ease;
+    padding: 0 22px 22px 68px;
+  }
+
+  .section.collapsed .section-body {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .section.collapsed .section-toggle {
+    transform: rotate(180deg);
+  }
+
+  .section-body p {
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+
+  .section-body ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .section-body li {
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .section-body li::marker {
+    color: var(--neon);
+  }
+
+  .role-line {
+    color: var(--text-bright);
+    font-weight: 600;
+  }
+  .role-meta {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .exp-block {
+    margin-bottom: 18px;
+  }
+  .exp-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .pill {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    text-align: center;
+    padding: 32px 20px 48px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 64px 0 40px; }
+    .section-body { padding-left: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">Rohith Ray</div>
+    <div class="header-actions">
+      <button class="icon-btn" id="collapseToggle" title="Collapse all sections">
+        <svg id="collapseIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" title="Toggle light/dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <h1 class="hero-name">Rohith Ray</h1>
+    <div class="hero-role">Product Manager</div>
+    <p class="hero-line">I turn legacy enterprise products into AI-powered platforms that drive adoption, revenue, and trust.</p>
+    <a href="mailto:rohithpray@gmail.com" class="cta">Get in touch →</a>
+  </section>
+
+  <div class="sections" id="sectionsContainer">
+
+    <div class="section" data-section>
+      <button class="section-head" data-toggle>
+        <span class="section-num">1</span>
+        <span class="section-title">About</span>
+        <span class="section-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="section-body">
+        <p>Results-driven Product Manager with a foundation in business development and a track record of delivering SaaS solutions across fintech, compliance, and enterprise software. Experience spans India, the UK, Ireland, the US, Europe, and Southeast Asia, bringing a global perspective on market dynamics and regulatory environments.</p>
+        <p>Background in sales, customer success, and go-to-market strategy translates directly into spotting user needs and turning them into product decisions — leading cross-functional teams through discovery, design, launch, and iteration to build secure, scalable, user-centric solutions.</p>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <button class="section-head" data-toggle>
+        <span class="section-num">2</span>
+        <span class="section-title">Experience</span>
+        <span class="section-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="section-body">
+        <div class="exp-block">
+          <div class="role-line">Product Manager</div>
+          <div class="role-meta">Circit Ltd, Dublin · Jan 2025 – Present</div>
+        </div>
+        <div class="exp-block">
+          <div class="role-line">Associate Product Manager</div>
+          <div class="role-meta">Circit Ltd, Dublin · Jan 2023 – Dec 2024</div>
+        </div>
+        <div class="exp-block">
+          <div class="role-line">Account Manager</div>
+          <div class="role-meta">Circit Ltd, Dublin · Oct 2021 – Dec 2022</div>
+        </div>
+        <div class="exp-block">
+          <div class="role-line">MSc, Strategic Management</div>
+          <div class="role-meta">Dublin City University · 2020</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <button class="section-head" data-toggle>
+        <span class="section-num">3</span>
+        <span class="section-title">Signature Work</span>
+        <span class="section-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="section-body">
+        <ul>
+          <li>Led the transformation of a legacy collaboration tool into an AI-powered enterprise product at Circit Ltd, resulting in a 40% increase in platform adoption among Tier 1 audit and fund administration firms across the US and Europe.</li>
+          <li>Defined and executed product strategy, pricing, and go-to-market plans that directly contributed to €1M in multi-year contract wins and expansion into two new global markets.</li>
+          <li>Drove a 49% year-over-year revenue increase for the PBC product, growing it from €400K to nearly €600K, while reducing client turnaround times by 30% through workflow automation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <button class="section-head" data-toggle>
+        <span class="section-num">4</span>
+        <span class="section-title">Skills &amp; Tools</span>
+        <span class="section-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="section-body">
+        <p>Product lifecycle management, roadmap development, product vision and strategy, Agile software development, data analytics, design thinking, and change management.</p>
+        <div class="pill-row">
+          <span class="pill">Figma</span>
+          <span class="pill">Product Board</span>
+          <span class="pill">Tableau</span>
+          <span class="pill">Azure DevOps</span>
+          <span class="pill">Intercom</span>
+          <span class="pill">MS Office</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <button class="section-head" data-toggle>
+        <span class="section-num">5</span>
+        <span class="section-title">Education &amp; Recognition</span>
+        <span class="section-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </button>
+      <div class="section-body">
+        <div class="exp-block">
+          <div class="role-line">MSc, Strategic Management</div>
+          <div class="role-meta">Dublin City University, Dublin, Ireland · 2020</div>
+        </div>
+        <div class="exp-block">
+          <div class="role-line">Bachelor's, Business Administration</div>
+          <div class="role-meta">Christ University, Bangalore, India · 2016</div>
+        </div>
+        <div class="exp-block">
+          <div class="role-line">Value Award of Collaboration</div>
+          <div class="role-meta">Circit Ltd · for engaging cross-functional teams on a high-impact project, 2023</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  Rohith Ray · <span id="year"></span> · Built with the AI Badge
+</footer>
+
+<script>
+  // Theme toggle
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', function() {
+    root.classList.toggle('light');
+    try {
+      localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+    } catch (e) {}
+  });
+
+  // Section collapse/expand individually
+  var sections = document.querySelectorAll('[data-section]');
+  sections.forEach(function(sec) {
+    var head = sec.querySelector('[data-toggle]');
+    head.addEventListener('click', function() {
+      sec.classList.toggle('collapsed');
+      updateCollapseIcon();
+    });
+  });
+
+  // Global collapse/expand toggle
+  var collapseBtn = document.getElementById('collapseToggle');
+  var collapseIcon = document.getElementById('collapseIcon');
+
+  function allCollapsed() {
+    return Array.from(sections).every(function(s) { return s.classList.contains('collapsed'); });
+  }
+
+  function updateCollapseIcon() {
+    if (allCollapsed()) {
+      collapseIcon.innerHTML = '<rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9" y1="12" x2="15" y2="12"></line>';
+      collapseBtn.title = 'Expand all sections';
+    } else {
+      collapseIcon.innerHTML = '<line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line>';
+      collapseBtn.title = 'Collapse all sections';
+    }
+  }
+
+  collapseBtn.addEventListener('click', function() {
+    var shouldCollapse = !allCollapsed();
+    sections.forEach(function(sec) {
+      sec.classList.toggle('collapsed', shouldCollapse);
+    });
+    updateCollapseIcon();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
